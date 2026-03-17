@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herb For Pets | 植寵艾尼 - 專業級草本修復</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,600&family=Noto+Serif+TC:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #B4975A;
+            --dark-green: #1A2E1A;
+            --soft-green: #E8EDE7;
+            --deep-black: #121212;
+            --pure-white: #FFFFFF;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: #FBFBFA;
+            color: var(--deep-black);
+            font-family: 'Montserrat', 'Noto Serif TC', serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- 高級導航 --- */
+        nav {
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            padding: 30px 6%; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(251, 251, 250, 0.7); backdrop-filter: blur(20px);
+            transition: 0.4s;
+        }
+        .logo { 
+            font-family: 'Bodoni Moda', serif; font-size: 1.8rem; 
+            letter-spacing: 3px; color: var(--dark-green);
+        }
+
+        /* --- 沉浸式 Hero Section --- */
+        .hero {
+            height: 100vh; width: 100%;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--dark-green);
+            position: relative; overflow: hidden;
+        }
+        .hero-video-bg {
+            position: absolute; width: 100%; height: 100%;
+            object-fit: cover; opacity: 0.4; filter: grayscale(30%);
+        }
+        .hero-overlay {
+            position: absolute; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 20%, var(--dark-green) 100%);
+        }
+        .hero-text {
+            position: relative; z-index: 10; text-align: center; color: var(--pure-white);
+        }
+        .hero-text span { 
+            font-size: 0.9rem; letter-spacing: 8px; text-transform: uppercase; 
+            display: block; margin-bottom: 20px; color: var(--gold);
+        }
+        .hero-text h1 { 
+            font-size: clamp(2.5rem, 8vw, 5rem); font-family: 'Noto Serif TC';
+            font-weight: 700; line-height: 1.2; margin-bottom: 30px;
+        }
+
+        /* --- 質感區塊 --- */
+        .section-padding { padding: 150px 10%; }
+        
+        .intro-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center;
+        }
+        .intro-title { font-size: 0.8rem; color: var(--gold); font-weight: 600; letter-spacing: 4px; margin-bottom: 20px; }
+        .intro-h2 { font-size: 2.5rem; font-family: 'Noto Serif TC'; margin-bottom: 30px; line-height: 1.4; }
+
+        /* --- 產品工藝卡片 --- */
+        .product-gallery {
+            background: var(--dark-green); padding: 150px 6%;
+            border-radius: 80px 80px 0 0;
+        }
+        .product-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
+        }
+        .p-card {
+            background: var(--glass); border: 1px solid rgba(255,255,255,0.1);
+            padding: 60px 40px; border-radius: 40px; color: var(--pure-white);
+            transition: 0.5s cubic-bezier(0.2, 1, 0.3, 1); cursor: pointer;
+            position: relative;
+        }
+        .p-card:hover {
+            background: var(--pure-white); color: var(--dark-green);
+            transform: translateY(-20px);
+        }
+        .p-card i { font-size: 2rem; margin-bottom: 40px; color: var(--gold); }
+        .p-card h3 { font-size: 1.8rem; margin-bottom: 20px; font-family: 'Noto Serif TC'; }
+        .p-card p { opacity: 0.7; font-size: 0.95rem; line-height: 1.8; }
+
+        /* --- 專家背書區塊 --- */
+        .expert-section {
+            display: flex; background: var(--pure-white); overflow: hidden;
+        }
+        .expert-img { flex: 1; height: 800px; background: url('https://images.unsplash.com/photo-1581579186913-45ac3e6efe93?auto=format&fit=crop&w=1000&q=80') center/cover; }
+        .expert-content { 
+            flex: 1; padding: 100px; display: flex; flex-direction: column; justify-content: center;
+            background: var(--soft-green);
+        }
+
+        /* --- 高級按鈕 --- */
+        .btn-luxury {
+            position: relative; padding: 20px 60px; border: 1px solid var(--gold);
+            color: var(--gold); text-decoration: none; display: inline-block;
+            font-size: 0.8rem; letter-spacing: 3px; font-weight: 600;
+            transition: 0.4s; overflow: hidden; margin-top: 40px;
+        }
+        .btn-luxury:hover { color: var(--pure-white); background: var(--gold); }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--deep-black); color: rgba(255,255,255,0.4);
+            padding: 100px 10% 50px; text-align: center;
+        }
+        .footer-logo { font-family: 'Bodoni Moda', serif; font-size: 2rem; color: var(--pure-white); margin-bottom: 30px; }
+
+        @media (max-width: 1024px) {
+            .intro-grid, .product-grid, .expert-section { grid-template-columns: 1fr; flex-direction: column; }
+            .expert-img { height: 400px; }
+            .expert-content { padding: 60px 10%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo">HERB FOR PETS</div>
+        <div style="font-size: 0.7rem; letter-spacing: 2px;">VETERINARY SCIENCE</div>
+    </nav>
+
+    <section class="hero">
+        <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=1920&q=80" class="hero-video-bg" alt="Hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-text" data-aos="fade-up">
+            <span>Beyond Nutrition</span>
+            <h1>給予毛孩<br>如藝術般的健康修護</h1>
+            <p style="opacity: 0.6; letter-spacing: 4px;">植寵艾尼 ‧ 獸醫嚴選草本配方</p>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="intro-grid">
+            <div data-aos="fade-right">
+                <p class="intro-title">OUR PHILOSOPHY</p>
+                <h2 class="intro-h2">我們不只是保健品<br>是關於「愛與科學」的總和</h2>
+            </div>
+            <div data-aos="fade-left" style="color: #666;">
+                <p>針對新手家長，我們簡化了繁瑣的營養學。透過純淨的草本萃取與現代生物技術，解決從腸道穩定到免疫防護的關鍵問題。每一顆膠囊，都是對生命品質的極致追求。</p>
+                <a href="#" class="btn-luxury">探索科研配方</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="product-gallery">
+        <div style="text-align: center; margin-bottom: 100px;">
+            <p class="intro-title" style="color: var(--gold);">ESSENTIAL SELECTION</p>
+            <h2 class="intro-h2" style="color: var(--pure-white);">新手必備 · 三大守護核心</h2>
+        </div>
+        
+        <div class="product-grid">
+            <div class="p-card" data-aos="fade-up">
+                <i class="fa-solid fa-wind"></i>
+                <h3>01. 腸優菌</h3>
+                <p>針對幼年期與環境轉變期的腸胃敏感。專利複合菌相，以溫和方式重建腸道生態與吸收效率。</p>
+            </div>
+            <div class="p-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fa-solid fa-feather"></i>
+                <h3>02. 活力康</h3>
+                <p>萃取植物性 SOD 與天然酵母，為免疫系統搭建堅固橋樑，在成長黃金期提供最強韌的防護。</p>
+            </div>
+            <div class="p-card" data-aos="fade-up" data-aos-delay="400">
+                <i class="fa-solid fa-gem"></i>
+                <h3>03. 活躍力</h3>
+                <p>如珠寶般珍貴的 UC-II 膠原。針對特定品種的結構補強，讓每一顆跳動的心都有強健的支撐。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="expert-section">
+        <div class="expert-img" data-aos="zoom-out"></div>
+        <div class="expert-content" data-aos="fade-left">
+            <p class="intro-title">PROFESSIONAL TRUST</p>
+            <h2 class="intro-h2">「因為專業，所以無須多言」</h2>
+            <p style="color: #555; margin-bottom: 20px; font-style: italic;">
+                "在臨床經驗中，我們發現天然草本的修復力能顯著降低化學藥物的負擔。植寵艾尼是我推薦給新手家長最安心的選擇。"
+            </p>
+            <p style="font-weight: 700;">—— 首席執業獸醫師</p>
+        </div>
+    </section>
+
+    <section class="section-padding" style="text-align: center; background: #F4F4F2;">
+        <div data-aos="fade-up">
+            <h2 class="intro-h2">現在，為您的寶貝開啟<br>精緻健康生活</h2>
+            <p style="opacity: 0.5;">註冊領取 VIP 新手專屬禮遇</p>
+            <a href="#" class="btn-luxury">立即加入會員</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">HERB FOR PETS</div>
+        <p style="margin-bottom: 20px;">100% Vegan Friendly | Laboratory Tested | Vet Recommended</p>
+        <div style="font-size: 0.7rem; opacity: 0.5;">
+            &copy; 2026 HERB FOR PETS. ALL RIGHTS RESERVED. 
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: true });
+
+        // 導航欄滾動變色
+        window.onscroll = function() {
+            var nav = document.getElementById('navbar');
+            if (window.pageYOffset > 100) {
+                nav.style.padding = '15px 6%';
+                nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.05)';
+            } else {
+                nav.style.padding = '30px 6%';
+                nav.style.boxShadow = 'none';
+            }
+        };
+    </script>
+</body>
+</html>
